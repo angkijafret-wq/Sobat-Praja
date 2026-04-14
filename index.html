@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobat Praja TTS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f9;
+            display: flex;
+            height: 100vh;
+            overflow: hidden; /* Mencegah scroll seluruh halaman */
+        }
+        
+        /* -- GAYA MENU SAMPING -- */
+        .sidebar {
+            width: 250px;
+            background-color: #004d40; 
+            color: white;
+            height: 100%; 
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto; 
+        }
+        .sidebar-header {
+            border-bottom: 2px solid white; 
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .sidebar-header img {
+            max-width: 100%; /* Agar gambar logo menyesuaikan lebar sidebar */
+            height: auto;
+            margin-bottom: 10px;
+        }
+        .sidebar h2 { color: #ffca28; font-size: 20px; margin: 0; }
+        
+        .menu { list-style-type: none; padding: 0; margin: 0; }
+        .menu li { margin: 15px 0; }
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s; 
+        }
+        .menu a:hover { background-color: rgba(255, 255, 255, 0.2); }
+        .menu a span { margin-right: 10px; }
+
+        /* Penanda Menu Aktif */
+        .menu-aktif {
+            background-color: #ffca28 !important; 
+            color: #004d40 !important;
+            font-weight: bold;
+        }
+
+        /* -- GAYA KONTEN UTAMA -- */
+        .content-area {
+            flex: 1; 
+            padding: 30px;
+            overflow-y: auto; /* Area kanan bisa di-scroll */
+            background-color: #f4f4f9;
+        }
+
+        /* INI TRIKNYA: Sembunyikan semua halaman secara default */
+        .halaman { display: none; animation: fadeIn 0.5s; }
+        
+        /* Tampilkan hanya halaman yang aktif */
+        .halaman-aktif { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gaya Kartu Umum */
+        .kartu {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .kartu h3 { margin-top: 0; color: #004d40; border-bottom: 2px dashed #ccc; padding-bottom: 10px; }
+
+        /* Form Feedback */
+        input[type="text"], select, textarea {
+            width: 100%; padding: 10px; margin: 8px 0 20px;
+            border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;
+        }
+        button {
+            background-color: #004d40; color: white; padding: 10px 20px;
+            border: none; border-radius: 5px; cursor: pointer; font-weight: bold;
+        }
+        button:hover { background-color: #00897b; }
+
+        /* Gaya untuk Frame PDF */
+        .pdf-viewer {
+            width: 100%;
+            height: 500px;
+            border: 2px solid #1565c0;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="LOGO POLPP.jpeg" alt="Logo Sobat Praja"> <h2>Sobat Praja TTS</h2>
+        </div>
+        <ul class="menu">
+            <li><a id="btn-beranda" class="menu-aktif" onclick="bukaHalaman('beranda', 'btn-beranda')"><span>🏠</span> Markas Besar</a></li>
+            <li><a id="btn-hukum" onclick="bukaHalaman('dasar-hukum', 'btn-hukum')"><span>📜</span> Dasar Hukum</a></li>
+            <li><a id="btn-buku" onclick="bukaHalaman('buku-saku', 'btn-buku')"><span>⚖️</span> Buku Saku</a></li>
+            <li><a id="btn-video" onclick="bukaHalaman('video-edukasi', 'btn-video')"><span>🎥</span> Layar Briefing</a></li>
+            <li><a id="btn-laporan" onclick="bukaHalaman('radio-laporan', 'btn-laporan')"><span>💬</span> Radio Laporan</a></li>
+        </ul>
+    </div>
+
+    <div class="content-area">
+
+        <div id="beranda" class="halaman halaman-aktif">
+            <h1>Selamat Datang, Pah Tuan! 👋</h1>
+            <div class="kartu" style="border-left: 5px solid #ffca28;">
+                <h3>Satuan Polisi Pamong Praja</h3>
+                <p><b>Satuan Polisi Pamong Praja Adalah Satuan Polisi Pamong Praja (Satpol PP) adalah perangkat daerah yang bertugas menegakkan Peraturan Daerah (Perda), Peraturan Kepala Daerah (Perkada), menyelenggarakan ketertiban umum & ketenteraman masyarakat, serta melindungi masyarakat</p>
+                <p><b>Salah satu bidang yang ada di Satpol PP adalah bidang trantibum yang berfungsi merumuskan, mengoordinasikan, dan melaksanakan kebijakan pengamanan, pengendalian, serta penertiban untuk menciptakan lingkungan yang aman, tertib, dan nyaman. Bidang ini berfokus pada penegakan Perda/Perkada, pengawasan sarana umum, serta respon cepat aduan masyarakat.</b> 
+            </div>
+            <div class="kartu">
+                <h3>Apa itu Trantibum?</h3>
+                <p>Trantibum adalah singkatan dari <b>Ketentraman dan Ketertiban Umum</b>. Tugas kita sebagai pelajar adalah menjaga lingkungan sekolah dan Kota Soe agar selalu aman, damai, dan nyaman untuk semua orang.</p>
+            </div>
+        </div>
+
+        <div id="dasar-hukum" class="halaman">
+            <h1>📜 Dasar Hukum Trantibum</h1>
+            <p>Aturan itu dibuat bukan untuk mengekang, tapi untuk melindungi kita. Ini dia hukum resminya!</p>
+            
+            <div class="kartu" style="border-left: 5px solid #1565c0; background-color: #e3f2fd;">
+                <h3 style="color: #1565c0;">1. Peraturan Daerah (Perda) Kab. TTS No 1 Tahun 2017 </h3>
+                <p style="margin-bottom: 5px;">Pemerintah Kabupaten Timor Tengah Selatan dengan tegas mengatur ketertiban pelajar melalui <b>Bab VIII Pasal 48 Ayat 2</b>, yang berbunyi:</p>
+                
+                <blockquote style="font-style: italic; background: rgba(255,255,255,0.6); padding: 15px; border-left: 4px solid #1565c0; margin: 10px 0; border-radius: 0 5px 5px 0;">
+                    "Setiap siswa siswi wajib berada di sekolah pada jam sekolah kecuali sedang melaksanakan tugas atau kegiatan lain yang berkaitan dengan kepentingan."
+                </blockquote>
+
+                <iframe class="pdf-viewer" src="Perda Timor Tengah Selatan No. 1 Tahun 2017 (3).pdf"></iframe>
+                
+                <p style="font-size: 14px; color: #d32f2f; margin-top: 5px; font-weight: bold;">
+                    (Sanksi bagi pelanggar diatur secara rinci pada penjelasan Perda tersebut).
+                </p>
+            </div>
+
+            <div class="kartu" style="border-left: 5px solid #2e7d32; background-color: #e8f5e9;">
+                <h3 style="color: #2e7d32;">2. Permendikbud Ristek No. 46 Tahun 2023</h3>
+                <p>Aturan tegas dari Kementerian Pendidikan ini melarang keras segala bentuk kekerasan di sekolah. Ini termasuk <b>Bullying (Perundungan)</b> fisik maupun verbal, serta <b>Tawuran</b>. Pelanggarnya bisa dikenakan sanksi berat!</p>
+            </div>
+
+            <div class="kartu" style="border-left: 5px solid #c62828; background-color: #ffebee;">
+                <h3 style="color: #c62828;">3. Undang-Undang No. 35 Tahun 2009 tentang Narkotika</h3>
+                <p>Negara secara tegas melarang penyalahgunaan Narkotika dan Obat-obatan Terlarang (NAPZA). Hukumannya adalah penjara! Jauhi pergaulan bebas agar masa depanmu cerah.</p>
+            </div>
+        </div>
+
+        <div id="buku-saku" class="halaman">
+            <h1>⚖️ Materi</h1>
+            <div class="kartu">
+                <h3>🏫 Di Lingkungan Sekolah</h3>
+                <ul style="color: #333; line-height: 1.6;">
+                    <li><span style="color: #2e7d32; font-weight: bold;">WAJIB:</span> Datang tepat waktu, berseragam rapi, wajib mengikuti KBM Sampai selesai.</li>
+                    <li><span style="color: #c62828; font-weight: bold;">DILARANG:</span> Bolos sekolah dan nongkrong menggunakan seragam di jam belajar.</li>
+                </ul>
+            </div>
+
+            <div class="kartu">
+                <h3>🏞️ Di Fasilitas Umum</h3>
+                <ul style="color: #333; line-height: 1.6;">
+                    <li><span style="color: #2e7d32; font-weight: bold;">WAJIB:</span> Membuang sampah pada tempatnya dan antre dengan tertib.</li>
+                    <li><span style="color: #c62828; font-weight: bold;">DILARANG:</span> Mencoret-coret tembok (Vandalisme) dan merusak fasilitas publik.</li>
+                </ul>
+            </div>
+
+             <div class="kartu">
+                <h3>🏞️ Di Fasilitas Jalanan</h3>
+                <ul style="color: #333; line-height: 1.6;">
+                    <li><span style="color: #2e7d32; font-weight: bold;">WAJIB:</span> Mengendarai kendaraan menggunakan helm .</li>
+                    <li><span style="color: #c62828; font-weight: bold;">DILARANG:</span> menjauhi aktivitas balap liar guna menjaga keselamatan.</li>
+                </ul>
+            </div>
+
+            <div class="kartu" style="border: 2px solid #c62828;">
+                <h3 style="color: #c62828;">🚫 4 LARANGAN KERAS</h3>
+                <ul style="color: #333; line-height: 1.6;">
+                    <li><b>1. Dilarang Merokok/Vape:</b> Sayangi paru-parumu sejak dini.</li>
+                    <li><b>2. Dilarang Miras:</b> Minuman keras merusak otak dan masa depan.</li>
+                    <li><b>3. Dilarang Tawuran:</b> Selesaikan masalah dengan kepala dingin, bukan kepalan tangan.</li>
+                    <li><b>4. Dilarang NAPZA:</b> Narkoba adalah musuh utama negara dan pelajar.</li>
+                </ul>
+            </div>
+        </div>
+
+      <div id="video-edukasi" class="halaman">
+            <h1>🎥 Layar Briefing Agen Praja</h1>
+            <p>Agen, tonton rekaman misi di bawah ini untuk memahami dampak dari setiap tindakanmu bagi masa depan dan Kota Soe.</p>
+            
+            <div class="kartu" style="border-left: 5px solid #c62828;">
+                <h3 style="color: #c62828;">🚨 Misi 1: Bahaya Miras & Narkoba</h3>
+                <p>Miras dan Narkoba adalah jalan pintas menuju kehancuran. Pahami risikonya sebelum terlambat.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000;">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                        src="https://www.youtube.com/embed/FbGLQuK4zTw" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="kartu" style="border-left: 5px solid #757575;">
+                <h3 style="color: #424242;">🚭 Misi 2: Bahaya Merokok</h3>
+                <p>Jangan bakar masa depanmu. Ketahui apa yang terjadi pada tubuhmu saat kamu mulai merokok.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000;">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                        src="https://www.youtube.com/embed/rfuFLQfCNlE" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="kartu" style="border-left: 5px solid #ff9800;">
+                <h3 style="color: #e65100;">⚔️ Misi 3: Bahaya Tawuran Pelajar</h3>
+                <p>Tawuran hanya menyisakan luka dan penyesalan. Jadilah agen yang cerdas dengan menghindari kekerasan.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000;">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                        src="https://www.youtube.com/embed/Hb4WVpdlcWs" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="kartu" style="border-left: 5px solid #d32f2f;">
+                <h3 style="color: #d32f2f;">🏃‍♂️ Misi 4: Dampak Buruk Bolos Sekolah</h3>
+                <p>Sesuai Perda TTS, setiap siswa wajib di sekolah saat jam belajar. Ini alasan mengapa bolos sangat merugikanmu.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000;">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                        src="https://www.youtube.com/embed/ozlhkUrWQyA" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="kartu" style="border-left: 5px solid #2e7d32; background-color: #e8f5e9;">
+                <h3 style="color: #2e7d32;">📖 Misi 5: Dampak Positif Belajar</h3>
+                <p>Agen sejati adalah agen yang berilmu. Lihat bagaimana belajar membuka pintu kesuksesanmu di masa depan.</p>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000;">
+                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                        src="https://www.youtube.com/embed/gNCVxf-ToF8" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div id="radio-laporan" class="halaman">
+            <h1>💬 Radio Laporan (Feedback)</h1>
+            <p>Melihat pelanggaran ketertiban? Atau punya ide seru untuk aplikasi ini? Laporkan ke markas di sini!</p>
+            
+            <div class="kartu">
+                <form onsubmit="alert('Laporan berhasil dikirim ke Komandan Neno! Terima kasih Agen.'); return false;">
+                    <label>Nama Agen (Boleh Samaran):</label>
+                    <input type="text" placeholder="Masukkan nama...">
+
+                    <label>Jenis Laporan:</label>
+                    <select>
+                        <option>Ide/Saran Aplikasi</option>
+                        <option>Lapor Bullying/Tawuran</option>
+                        <option>Lapor Fasilitas Rusak</option>
+                        <option>Lainnya</option>
+                    </select>
+
+                    <label>Pesan/Laporan:</label>
+                    <textarea rows="4" placeholder="Ketik laporanmu di sini..."></textarea>
+
+                    <button type="submit">Kirim Laporan 🚀</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function bukaHalaman(idHalaman, idTombol) {
+            // 1. Sembunyikan semua halaman
+            let halaman = document.getElementsByClassName("halaman");
+            for (let i = 0; i < halaman.length; i++) {
+                halaman[i].classList.remove("halaman-aktif");
+            }
+
+            // 2. Tampilkan halaman yang diklik
+            document.getElementById(idHalaman).classList.add("halaman-aktif");
+
+            // 3. Hapus warna kuning dari semua menu
+            let tombol = document.querySelectorAll(".menu a");
+            for (let i = 0; i < tombol.length; i++) {
+                tombol[i].classList.remove("menu-aktif");
+            }
+
+            // 4. Beri warna kuning pada menu yang sedang diklik
+            document.getElementById(idTombol).classList.add("menu-aktif");
+        }
+    </script>
+
+</body>
+</html>
